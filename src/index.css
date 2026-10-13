@@ -1,0 +1,310 @@
+@import "tailwindcss";
+
+/* ============================================================
+   NYH Booking System — Design System
+   Primary timezone: Asia/Makassar
+   Primary currency: IDR
+   ============================================================ */
+
+/* ---- Design Tokens ---- */
+@theme {
+  /* Typography */
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: 'Playfair Display', Georgia, serif;
+
+  /* Brand Colors — Warm Ocean / Bali-inspired */
+  --color-brand-50: #f0f9fb;
+  --color-brand-100: #d9eff4;
+  --color-brand-200: #b3dfea;
+  --color-brand-300: #7ec7d8;
+  --color-brand-400: #45a8bf;
+  --color-brand-500: #2a8da5;
+  --color-brand-600: #226f84;
+  --color-brand-700: #1d586a;
+  --color-brand-800: #1a4858;
+  --color-brand-900: #193d4b;
+  --color-brand-950: #0d2630;
+
+  /* Gold Accent */
+  --color-gold-50: #fdf9ee;
+  --color-gold-100: #faf0d0;
+  --color-gold-200: #f4de9c;
+  --color-gold-300: #edc762;
+  --color-gold-400: #e8b23a;
+  --color-gold-500: #c8902a;
+  --color-gold-600: #a87022;
+  --color-gold-700: #86531e;
+  --color-gold-800: #6e421f;
+  --color-gold-900: #5d381e;
+  --color-gold-950: #341d0d;
+
+  /* Neutral Warm */
+  --color-warm-50: #faf8f5;
+  --color-warm-100: #f3efe9;
+  --color-warm-200: #e8e1d7;
+  --color-warm-300: #d5cab8;
+  --color-warm-400: #bfaa93;
+  --color-warm-500: #ab9077;
+  --color-warm-600: #9e7d65;
+  --color-warm-700: #836757;
+  --color-warm-800: #6c554b;
+  --color-warm-900: #594641;
+  --color-warm-950: #2f2421;
+
+  /* Semantic Status Colors */
+  --color-success-50: #f0fdf4;
+  --color-success-500: #22c55e;
+  --color-success-700: #15803d;
+
+  --color-warning-50: #fffbeb;
+  --color-warning-500: #f59e0b;
+  --color-warning-700: #b45309;
+
+  --color-danger-50: #fef2f2;
+  --color-danger-500: #ef4444;
+  --color-danger-700: #b91c1c;
+
+  --color-info-50: #eff6ff;
+  --color-info-500: #3b82f6;
+  --color-info-700: #1d4ed8;
+
+  /* Spacing scale additions */
+  --spacing-18: 4.5rem;
+  --spacing-88: 22rem;
+  --spacing-128: 32rem;
+
+  /* Border radius */
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 2rem;
+
+  /* Shadows */
+  --shadow-card:
+    0 1px 3px 0 rgb(0 0 0 / 0.08),
+    0 4px 12px 0 rgb(0 0 0 / 0.06);
+  --shadow-card-hover:
+    0 4px 12px 0 rgb(0 0 0 / 0.12),
+    0 12px 32px 0 rgb(0 0 0 / 0.10);
+  --shadow-modal:
+    0 20px 60px 0 rgb(0 0 0 / 0.18),
+    0 8px 24px 0 rgb(0 0 0 / 0.12);
+}
+
+/* ---- Base Styles ---- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--color-warm-50);
+  color: #1a1a1a;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
+}
+
+#root {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---- Typography ---- */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  line-height: 1.25;
+  color: #0d2630;
+  margin: 0;
+}
+
+/* p {
+  margin: 0;
+} */
+
+a {
+  /* color: inherit; */
+  text-decoration: none;
+}
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+button {
+  cursor: pointer;
+  font-family: var(--font-sans);
+}
+
+input,
+textarea,
+select {
+  font-family: var(--font-sans);
+}
+
+/* ---- Focus Styles (Accessibility) ---- */
+:focus-visible {
+  outline: 2px solid var(--color-brand-500);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ---- Scrollbar ---- */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-warm-100);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-warm-300);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-warm-400);
+}
+
+/* ---- Utility: Container ---- */
+.container-site {
+  width: 100%;
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .container-site {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .container-site {
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
+}
+
+/* ---- Utility: Display Font ---- */
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* ---- Transition defaults ---- */
+.transition-default {
+  transition: all 0.2s ease;
+}
+
+/* ---- Animation: Fade In ---- */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease forwards;
+}
+
+/* ---- Animation: Spin ---- */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin 1s linear infinite;
+}
+
+/* ---- Skeleton Loading ---- */
+@keyframes shimmer {
+  0% {
+    background-position: -400px 0;
+  }
+
+  100% {
+    background-position: 400px 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(90deg,
+      var(--color-warm-200) 25%,
+      var(--color-warm-100) 50%,
+      var(--color-warm-200) 75%);
+  background-size: 400px 100%;
+  animation: shimmer 1.4s ease infinite;
+  border-radius: 6px;
+}
+
+/* ============================================================
+   Admin Dashboard Utilities
+   ============================================================ */
+
+/* Admin sidebar scrollbar — dark track to match brand-950 background */
+.admin-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.admin-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.admin-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--color-brand-800);
+  border-radius: 2px;
+}
+
+.admin-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--color-brand-700);
+}
+
+/* Admin content area — prevent horizontal overflow on tables/calendars */
+#admin-main-content {
+  overflow-x: hidden;
+}
+
+/* Admin table container — horizontal scroll without full-page overflow */
+.admin-table-wrapper {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Admin status dot indicator */
+.admin-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
