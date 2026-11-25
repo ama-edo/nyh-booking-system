@@ -240,7 +240,7 @@ export function BookingSidebar({
             ? 'Choose a Room Below'
             : !isRangeAvail
               ? 'Dates Unavailable for this Room'
-              : 'Reserve Now'}
+              : 'Reserve'}
       </Button>
 
       <div className="space-y-1.5 pt-2 text-center text-2xs text-warm-500">

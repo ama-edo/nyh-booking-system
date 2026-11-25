@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { MobileMenu } from './MobileMenu';
-
+import { Icon } from '@iconify/react';
 const NAV_LINKS = [
   { to: '/', label: 'Home', end: true },
   { to: '/accommodations', label: 'Accommodations', end: false },
@@ -72,12 +72,14 @@ export function Header() {
 
             {/* Desktop CTA */}
             <div className="hidden md:flex items-center gap-3">
-              <Link
-                to="/accommodations"
-                className="px-4 py-2 bg-brand-500 text-white text-sm font-medium rounded-lg hover:bg-brand-600 transition-colors shadow-sm hover:shadow-md"
+              <a
+                href="https://wa.me/+628113859595"
+                target='_blank'
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 px-4 py-2 bg-brand-500 text-white text-sm font-medium rounded-lg hover:bg-brand-600 transition-colors shadow-sm hover:shadow-md"
               >
-                Book Now
-              </Link>
+                <Icon icon="bi:whatsapp" /> +62 811-3859-595
+              </a>
             </div>
 
             {/* Mobile Menu Button */}

@@ -1,3 +1,4 @@
+import { Icon } from '@iconify/react';
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 
@@ -69,13 +70,15 @@ export function MobileMenu({ isOpen, onClose, navLinks, currentPath }: MobileMen
           </nav>
 
           <div className="mt-4 pt-4 border-t divide-warm-200">
-            <Link
-              to="/accommodations"
+            <a
+              href="https://wa.me/+628113859595"
+              target='_blank'
+              rel='noopener noreferrer'
               onClick={onClose}
-              className="flex items-center justify-center w-full px-4 py-3 bg-brand-500 text-white text-sm font-medium rounded-xl hover:bg-brand-600 transition-colors"
+              className="flex items-center justify-center w-full gap-2 px-4 py-3 bg-brand-500 text-white text-sm font-medium rounded-xl hover:bg-brand-600 transition-colors"
             >
-              Book Now
-            </Link>
+              <Icon icon="bi:whatsapp" /> +62 811-3859-595
+            </a>
           </div>
         </div>
       </div>
