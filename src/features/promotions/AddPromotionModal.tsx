@@ -127,7 +127,7 @@ export function AddPromotionModal({
                 value={code}
                 onChange={(e) => setCode(e.target.value.toUpperCase())}
                 placeholder="e.g. BALISPECIAL26"
-                className="w-full px-3.5 py-2.5 text-sm bg-warm-50 border divide-warm-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 text-brand-950 font-mono font-bold uppercase tracking-wider"
+                className="w-full px-3.5 py-2.5 text-sm bg-warm-50 border divide-warm-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-brand-950 font-mono font-bold uppercase tracking-wider"
               />
             </div>
 
@@ -139,7 +139,7 @@ export function AddPromotionModal({
                 <select
                   value={discountType}
                   onChange={(e) => setDiscountType(e.target.value as DiscountType)}
-                  className="w-full px-3.5 py-2.5 text-sm bg-warm-50 border divide-warm-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 text-brand-950"
+                  className="w-full px-3.5 py-2.5 text-sm bg-warm-50 border divide-warm-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-brand-950"
                 >
                   <option value="percentage">Percentage (% Off)</option>
                   <option value="fixed">Fixed Amount (IDR Off)</option>
@@ -157,7 +157,7 @@ export function AddPromotionModal({
                   value={discountValue}
                   onChange={(e) => setDiscountValue(e.target.value)}
                   placeholder={discountType === 'percentage' ? 'e.g. 20 for 20%' : 'e.g. 200000'}
-                  className="w-full px-3.5 py-2.5 text-sm bg-warm-50 border divide-warm-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 text-brand-950 font-mono"
+                  className="w-full px-3.5 py-2.5 text-sm bg-warm-50 border divide-warm-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-brand-950 font-mono"
                 />
               </div>
             </div>
@@ -170,10 +170,10 @@ export function AddPromotionModal({
                 <input
                   type="number"
                   min="0"
-                  step="50000"
+                  step="1000"
                   value={minSpend}
                   onChange={(e) => setMinSpend(e.target.value)}
-                  className="w-full px-3.5 py-2.5 text-sm bg-warm-50 border divide-warm-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 text-brand-950 font-mono"
+                  className="w-full px-3.5 py-2.5 text-sm bg-warm-50 border divide-warm-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-brand-950 font-mono"
                 />
               </div>
 
@@ -186,7 +186,7 @@ export function AddPromotionModal({
                   min="1"
                   value={usageLimit}
                   onChange={(e) => setUsageLimit(e.target.value)}
-                  className="w-full px-3.5 py-2.5 text-sm bg-warm-50 border divide-warm-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 text-brand-950"
+                  className="w-full px-3.5 py-2.5 text-sm bg-warm-50 border divide-warm-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-brand-950"
                 />
               </div>
             </div>
@@ -199,11 +199,11 @@ export function AddPromotionModal({
                 <input
                   type="number"
                   min="0"
-                  step="50000"
+                  step="1000"
                   value={maxDiscount}
                   onChange={(e) => setMaxDiscount(e.target.value)}
                   placeholder="e.g. 500000"
-                  className="w-full px-3.5 py-2.5 text-sm bg-warm-50 border divide-warm-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 text-brand-950 font-mono"
+                  className="w-full px-3.5 py-2.5 text-sm bg-warm-50 border divide-warm-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-brand-950 font-mono"
                 />
               </div>
             )}
@@ -217,7 +217,7 @@ export function AddPromotionModal({
                   type="date"
                   value={startDate}
                   onChange={(e) => setStartDate(e.target.value)}
-                  className="w-full px-3.5 py-2.5 text-sm bg-warm-50 border divide-warm-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 text-brand-950"
+                  className="w-full px-3.5 py-2.5 text-sm bg-warm-50 border divide-warm-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-brand-950"
                 />
               </div>
 
@@ -229,7 +229,7 @@ export function AddPromotionModal({
                   type="date"
                   value={endDate}
                   onChange={(e) => setEndDate(e.target.value)}
-                  className="w-full px-3.5 py-2.5 text-sm bg-warm-50 border divide-warm-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 text-brand-950"
+                  className="w-full px-3.5 py-2.5 text-sm bg-warm-50 border divide-warm-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-brand-950"
                 />
               </div>
             </div>
@@ -243,7 +243,7 @@ export function AddPromotionModal({
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Details on audience or promotional channels..."
-                className="w-full px-3.5 py-2.5 text-sm bg-warm-50 border divide-warm-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 text-brand-950"
+                className="w-full px-3.5 py-2.5 text-sm bg-warm-50 border divide-warm-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-brand-950"
               />
             </div>
 

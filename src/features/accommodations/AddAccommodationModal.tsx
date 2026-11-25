@@ -123,7 +123,7 @@ export function AddAccommodationModal({
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="e.g. Lotus Sanctuary Villa"
-                className="w-full px-3.5 py-2.5 text-sm bg-warm-50 border divide-warm-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 text-brand-950"
+                className="w-full px-3.5 py-2.5 text-sm bg-warm-50 border divide-warm-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-brand-950"
               />
             </div>
 
@@ -136,7 +136,7 @@ export function AddAccommodationModal({
                 <select
                   value={type}
                   onChange={(e) => setType(e.target.value as AccommodationType)}
-                  className="w-full px-3.5 py-2.5 text-sm bg-warm-50 border divide-warm-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 text-brand-950"
+                  className="w-full px-3.5 py-2.5 text-sm bg-warm-50 border divide-warm-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-brand-950"
                 >
                   <option value="private_room">Private Room / Studio</option>
                   <option value="villa">Private Villa</option>
@@ -154,7 +154,7 @@ export function AddAccommodationModal({
                   value={location}
                   onChange={(e) => setLocation(e.target.value)}
                   placeholder="e.g. Ubud, Bali"
-                  className="w-full px-3.5 py-2.5 text-sm bg-warm-50 border divide-warm-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 text-brand-950"
+                  className="w-full px-3.5 py-2.5 text-sm bg-warm-50 border divide-warm-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-brand-950"
                 />
               </div>
             </div>
@@ -169,7 +169,7 @@ export function AddAccommodationModal({
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
                 placeholder="e.g. Jl. Hanoman No. 12, Ubud, Gianyar, Bali"
-                className="w-full px-3.5 py-2.5 text-sm bg-warm-50 border divide-warm-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 text-brand-950"
+                className="w-full px-3.5 py-2.5 text-sm bg-warm-50 border divide-warm-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-brand-950"
               />
             </div>
 
@@ -182,10 +182,10 @@ export function AddAccommodationModal({
                 type="number"
                 required
                 min="0"
-                step="50000"
+                step="1000"
                 value={startingPrice}
                 onChange={(e) => setStartingPrice(e.target.value)}
-                className="w-full px-3.5 py-2.5 text-sm bg-warm-50 border divide-warm-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 text-brand-950 font-mono"
+                className="w-full px-3.5 py-2.5 text-sm bg-warm-50 border divide-warm-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-brand-950 font-mono"
               />
             </div>
 
@@ -199,7 +199,7 @@ export function AddAccommodationModal({
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Provide an overview of the property..."
-                className="w-full px-3.5 py-2.5 text-sm bg-warm-50 border divide-warm-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 text-brand-950"
+                className="w-full px-3.5 py-2.5 text-sm bg-warm-50 border divide-warm-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-brand-950"
               />
             </div>
 

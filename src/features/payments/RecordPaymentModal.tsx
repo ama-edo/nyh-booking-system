@@ -146,7 +146,7 @@ export function RecordPaymentModal({
               <select
                 value={selectedBookingId}
                 onChange={(e) => handleBookingChange(e.target.value)}
-                className="w-full px-3.5 py-2.5 text-sm bg-warm-50 border divide-warm-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 text-brand-950"
+                className="w-full px-3.5 py-2.5 text-sm bg-warm-50 border divide-warm-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-brand-950"
               >
                 {pendingBookings.map((b) => (
                   <option key={b.id} value={b.id}>
@@ -171,7 +171,7 @@ export function RecordPaymentModal({
                 <select
                   value={method}
                   onChange={(e) => setMethod(e.target.value as PaymentMethod)}
-                  className="w-full px-3.5 py-2.5 text-sm bg-warm-50 border divide-warm-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 text-brand-950"
+                  className="w-full px-3.5 py-2.5 text-sm bg-warm-50 border divide-warm-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-brand-950"
                 >
                   <option value="cash">Cash on Arrival</option>
                   <option value="credit_card">EDC Credit Card</option>
@@ -189,10 +189,10 @@ export function RecordPaymentModal({
                   type="number"
                   required
                   min="1000"
-                  step="50000"
+                  step="1000"
                   value={amount}
                   onChange={(e) => setAmount(e.target.value)}
-                  className="w-full px-3.5 py-2.5 text-sm bg-warm-50 border divide-warm-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 text-brand-950 font-mono"
+                  className="w-full px-3.5 py-2.5 text-sm bg-warm-50 border divide-warm-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-brand-950 font-mono"
                 />
               </div>
             </div>
@@ -207,7 +207,7 @@ export function RecordPaymentModal({
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="e.g. Paid in cash at reception desk upon check-in..."
-                className="w-full px-3.5 py-2.5 text-sm bg-warm-50 border divide-warm-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 text-brand-950"
+                className="w-full px-3.5 py-2.5 text-sm bg-warm-50 border divide-warm-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-brand-950"
               />
             </div>
 

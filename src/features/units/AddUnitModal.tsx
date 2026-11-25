@@ -136,7 +136,7 @@ export function AddUnitModal({
               <select
                 value={accommodationId}
                 onChange={(e) => setAccommodationId(e.target.value)}
-                className="w-full px-3.5 py-2.5 text-sm bg-warm-50 border divide-warm-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 text-brand-950"
+                className="w-full px-3.5 py-2.5 text-sm bg-warm-50 border divide-warm-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-brand-950"
               >
                 {(accommodations ?? []).map((acc) => (
                   <option key={acc.id} value={acc.id}>
@@ -157,7 +157,7 @@ export function AddUnitModal({
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="e.g. Deluxe Terrace Studio — King"
-                className="w-full px-3.5 py-2.5 text-sm bg-warm-50 border divide-warm-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 text-brand-950"
+                className="w-full px-3.5 py-2.5 text-sm bg-warm-50 border divide-warm-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-brand-950"
               />
             </div>
 
@@ -170,7 +170,7 @@ export function AddUnitModal({
                 <select
                   value={type}
                   onChange={(e) => setType(e.target.value as AccommodationType)}
-                  className="w-full px-3.5 py-2.5 text-sm bg-warm-50 border divide-warm-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 text-brand-950"
+                  className="w-full px-3.5 py-2.5 text-sm bg-warm-50 border divide-warm-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-brand-950"
                 >
                   <option value="private_room">Private Room / Studio</option>
                   <option value="villa">Private Villa</option>
@@ -189,7 +189,7 @@ export function AddUnitModal({
                   max="20"
                   value={capacity}
                   onChange={(e) => setCapacity(e.target.value)}
-                  className="w-full px-3.5 py-2.5 text-sm bg-warm-50 border divide-warm-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 text-brand-950"
+                  className="w-full px-3.5 py-2.5 text-sm bg-warm-50 border divide-warm-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-brand-950"
                 />
               </div>
             </div>
@@ -203,10 +203,10 @@ export function AddUnitModal({
                 type="number"
                 required
                 min="50000"
-                step="50000"
+                step="1000"
                 value={pricePerNight}
                 onChange={(e) => setPricePerNight(e.target.value)}
-                className="w-full px-3.5 py-2.5 text-sm bg-warm-50 border divide-warm-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 text-brand-950 font-mono"
+                className="w-full px-3.5 py-2.5 text-sm bg-warm-50 border divide-warm-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-brand-950 font-mono"
               />
             </div>
 
@@ -220,7 +220,7 @@ export function AddUnitModal({
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Details on bed configuration, view, or amenities..."
-                className="w-full px-3.5 py-2.5 text-sm bg-warm-50 border divide-warm-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 text-brand-950"
+                className="w-full px-3.5 py-2.5 text-sm bg-warm-50 border divide-warm-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-brand-950"
               />
             </div>
 
