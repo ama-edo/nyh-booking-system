@@ -97,7 +97,7 @@ export function AdminLoginPage() {
             <div className="w-14 h-14 rounded-2xl bg-brand-500 flex items-center justify-center mb-4 shadow-lg shadow-brand-500/30">
               <span className="text-white text-2xl font-bold">N</span>
             </div>
-            <h1 className="text-2xl font-bold text-white tracking-tight">
+            <h1 className="text-2xl font-bold text-white! tracking-tight">
               NYH Admin
             </h1>
             <p className="text-brand-400 text-sm mt-1">
@@ -109,7 +109,7 @@ export function AdminLoginPage() {
           <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8 shadow-modal">
 
             <div className="mb-6">
-              <h2 className="text-lg font-semibold text-white">
+              <h2 className="text-lg font-semibold text-white!">
                 Sign in to your account
               </h2>
               <p className="text-brand-400 text-sm mt-1">
