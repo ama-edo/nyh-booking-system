@@ -21,7 +21,7 @@ export function AccommodationDetailPage() {
   // URL search params state
   const checkIn = searchParams.get('checkIn') ?? '';
   const checkOut = searchParams.get('checkOut') ?? '';
-  const adults = parseInt(searchParams.get('adults') ?? '2', 10);
+  const adults = parseInt(searchParams.get('adults') ?? '1', 10);
   const children = parseInt(searchParams.get('children') ?? '0', 10);
 
   // Fetch accommodation data + booked ranges from API
