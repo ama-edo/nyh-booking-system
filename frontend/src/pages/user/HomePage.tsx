@@ -145,29 +145,53 @@ function CategoryCard({ type, image, description, startingFrom }: CategoryCardPr
 }
 
 function CategorySection() {
+  const { data: accommodations = [], isLoading, isError } =
+    useFeaturedAccommodations();
   const categories: CategoryCardProps[] = [
     {
       type: 'private_room',
       image: '/images/category-private-room.jpg',
       description: 'Modern studios and private rooms with your own space and comfort.',
-      startingFrom: 'Rp 380.000',
+      startingFrom: 'Rp 0',
       highlight: '🏠 Private & Cozy',
     },
     {
       type: 'villa',
       image: '/images/category-villa.jpg',
       description: 'Exclusive villas with private pools and stunning Bali scenery.',
-      startingFrom: 'Rp 2.500.000',
+      startingFrom: 'Rp 0',
       highlight: '✨ Luxury Experience',
     },
     {
       type: 'dormitory',
       image: '/images/category-dormitory.jpg',
       description: 'Social dormitories for students, nomads, and long-stay travelers.',
-      startingFrom: 'Rp 95.000',
+      startingFrom: 'Rp 0',
       highlight: '🎒 Budget Friendly',
     },
   ];
+
+
+  const categoriesWithPrice = categories.map((category) => {
+    const accommodation = accommodations.find(
+      (item) => item.type === category.type
+    );
+
+    return {
+      ...category,
+      startingFrom: accommodation
+        ? `Rp ${accommodation.startingPrice.toLocaleString('id-ID')}`
+        : 'Harga belum tersedia',
+    };
+  });
+
+  // if (isLoading) {
+  //   return <div></div>;
+  // }
+
+  if (isError) {
+    return <div>Gagal memuat kategori akomodasi.</div>;
+  }
 
   return (
     <section aria-labelledby="categories-heading" className="py-20 bg-warm-50">
@@ -194,11 +218,22 @@ function CategorySection() {
         </div>
 
         {/* Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {categories.map((cat) => (
-            <CategoryCard key={cat.type} {...cat} />
-          ))}
-        </div>
+        {isLoading ? (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {Array.from({ length: 3 }).map((_, i) => (
+              <div key={i} className="aspect-4/3 rounded-2xl skeleton" />
+            ))}
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {categoriesWithPrice.map((category) => (
+              <CategoryCard
+                key={category.type}
+                {...category}
+              />
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );
