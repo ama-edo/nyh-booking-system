@@ -203,8 +203,8 @@ select {
 
 @media (min-width: 1280px) {
   .container-site {
-    padding-left: 2.5rem;
-    padding-right: 2.5rem;
+    padding-left: 5rem;
+    padding-right: 5rem;
   }
 }
 
