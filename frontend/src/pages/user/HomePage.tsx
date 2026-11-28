@@ -150,21 +150,21 @@ function CategorySection() {
   const categories: CategoryCardProps[] = [
     {
       type: 'private_room',
-      image: '/images/category-private-room.jpg',
+      image: '/images/home-1.webp',
       description: 'Modern studios and private rooms with your own space and comfort.',
       startingFrom: 'Rp 0',
       highlight: '🏠 Private & Cozy',
     },
     {
       type: 'villa',
-      image: '/images/category-villa.jpg',
+      image: '/images/home-2.webp',
       description: 'Exclusive villas with private pools and stunning Bali scenery.',
       startingFrom: 'Rp 0',
       highlight: '✨ Luxury Experience',
     },
     {
       type: 'dormitory',
-      image: '/images/category-dormitory.jpg',
+      image: '/images/home-3.webp',
       description: 'Social dormitories for students, nomads, and long-stay travelers.',
       startingFrom: 'Rp 0',
       highlight: '🎒 Budget Friendly',

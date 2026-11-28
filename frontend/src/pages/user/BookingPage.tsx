@@ -78,6 +78,13 @@ export function BookingPage() {
     );
   }
 
+  // Link back to the selected room's detail page (preserving stay params)
+  const backParams = new URLSearchParams(searchParams);
+  backParams.delete('accommodationId');
+  backParams.delete('unitId');
+  const backQs = backParams.toString();
+  const unitDetailHref = `/accommodations/${accommodation.id}/units/${unit.id}${backQs ? `?${backQs}` : ''}`;
+
   // Handle Step 1 (Guest Form) submission
   function handleGuestFormSubmit(data: BookingGuestDetails) {
     setGuestDetails(data);
@@ -105,6 +112,10 @@ export function BookingPage() {
             {accommodation.name}
           </Link>
           <span className="mx-2 text-warm-300">/</span>
+          <Link to={unitDetailHref} className="hover:text-brand-950 transition-colors">
+            {unit.name}
+          </Link>
+          <span className="mx-2 text-warm-300">/</span>
           <span className="text-brand-950 font-medium">Reservation</span>
         </nav>
 
@@ -120,7 +131,7 @@ export function BookingPage() {
               <GuestInformationForm
                 initialData={guestDetails ?? undefined}
                 onSubmit={handleGuestFormSubmit}
-                onBack={() => navigate(`/accommodations/${accommodation.id}?${searchParams.toString()}`)}
+                onBack={() => navigate(unitDetailHref)}
               />
             )}
 

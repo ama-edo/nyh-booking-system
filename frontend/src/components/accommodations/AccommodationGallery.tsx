@@ -23,11 +23,11 @@ export function AccommodationGallery({ name, images }: AccommodationGalleryProps
   return (
     <div className="flex flex-col gap-3">
       {/* Main Large Image */}
-      <div className="relative aspect-video md:aspect-21/9 rounded-3xl overflow-hidden bg-warm-100 shadow-sm border divide-warm-200">
+      <div className="relative aspect-video md:aspect-6/2 rounded-3xl overflow-hidden bg-warm-100 shadow-sm border divide-warm-200">
         <img
           src={activeImage}
           alt={`${name} - View ${selectedIndex + 1}`}
-          className="w-full h-full object-cover transition-opacity duration-300"
+          className="w-full h-full! object-cover transition-opacity duration-300"
           fetchPriority="high"
         />
 

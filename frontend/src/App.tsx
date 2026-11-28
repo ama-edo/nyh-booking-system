@@ -24,6 +24,7 @@ import { SettingsPage } from '@/pages/admin/settings/SettingsPage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 import { AccommodationDetailPage } from '@/pages/user/AccommodationDetailPage';
 import { AccommodationsPage } from '@/pages/user/AccommodationsPage';
+import { AccommodationUnitsPage } from '@/pages/user/AccommodationUnitsPage';
 import { BookingConfirmationPage } from '@/pages/user/BookingConfirmationPage';
 import { BookingPage } from '@/pages/user/BookingPage';
 import { HomePage } from '@/pages/user/HomePage';
@@ -61,7 +62,8 @@ const router = createBrowserRouter([
     children: [
       { index: true,                      element: <HomePage /> },
       { path: 'accommodations',           element: <AccommodationsPage /> },
-      { path: 'accommodations/:id',       element: <AccommodationDetailPage /> },
+      { path: 'accommodations/:id',       element: <AccommodationUnitsPage /> },
+      { path: 'accommodations/:id/units/:unitId', element: <AccommodationDetailPage /> },
       { path: 'booking',                  element: <BookingPage /> },
       { path: 'booking/confirmation',     element: <BookingConfirmationPage /> },
       { path: 'my-booking',               element: <MyBookingPage /> },

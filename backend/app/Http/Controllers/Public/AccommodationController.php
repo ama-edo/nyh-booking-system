@@ -39,7 +39,11 @@ class AccommodationController extends Controller
      */
     public function show(string $id): JsonResponse
     {
-        $acc = Accommodation::with('units')->find($id);
+        $acc = Accommodation::with([
+            'units' => function ($query) {
+                $query->orderby('id', 'asc');
+            }
+        ])->find($id);
 
         if (!$acc) {
             return response()->json(['message' => 'Accommodation not found.'], 404);

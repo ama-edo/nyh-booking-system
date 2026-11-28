@@ -6,7 +6,7 @@
  */
 
 import { apiGet } from '@/lib/apiClient';
-import type { Accommodation, AccommodationType } from '@/types/accommodation';
+import type { Accommodation, AccommodationType, AccommodationUnit } from '@/types/accommodation';
 import type { UnitBookedRanges } from '@/utils/availability';
 
 // ---- Search / Filter Parameters ----
@@ -154,4 +154,92 @@ export async function getAccommodationTypes(): Promise<AccommodationType[]> {
   const all = await getAccommodations();
   const types = new Set(all.map((a) => a.type));
   return Array.from(types);
+}
+
+// ---- Unit-level listing (AccommodationsPage) ----
+
+export interface UnitSearchResult {
+  unit: AccommodationUnit;
+  /** Parent property — used for name, location and fallback image */
+  accommodation: Accommodation;
+  isAvailable: boolean;
+}
+
+/**
+ * Search all bookable units across every accommodation (flattened list).
+ * Data comes from the same GET /api/accommodations endpoint (units are nested),
+ * so no backend change is required.
+ *
+ * - `type` filters on the unit type (falls back to the parent accommodation type)
+ * - `minPrice` / `maxPrice` / `sortBy` operate on unit.pricePerNight
+ * - Availability uses /api/availability when dates are provided
+ */
+export async function searchUnits(
+  params: AccommodationSearchParams = {},
+): Promise<UnitSearchResult[]> {
+  const {
+    checkIn,
+    checkOut,
+    adults = 1,
+    children = 0,
+    type,
+    minPrice,
+    maxPrice,
+    sortBy = 'price_asc',
+  } = params;
+
+  // 1. Fetch all accommodations (type filter applied at unit level below)
+  const accommodations = await getAccommodations();
+
+  // 2. Flatten to active units
+  let units = accommodations.flatMap((accommodation) =>
+    accommodation.units
+      .filter((unit) => unit.status === 'active')
+      .map((unit) => ({ unit, accommodation })),
+  );
+
+  // 3. Filters
+  if (type) {
+    units = units.filter(({ unit, accommodation }) => (unit.type || accommodation.type) === type);
+  }
+  if (minPrice !== undefined) {
+    units = units.filter(({ unit }) => unit.pricePerNight >= minPrice);
+  }
+  if (maxPrice !== undefined) {
+    units = units.filter(({ unit }) => unit.pricePerNight <= maxPrice);
+  }
+
+  // 4. Availability check if dates provided
+  let availableUnitIdsSet: Set<string> | null = null;
+  if (checkIn && checkOut) {
+    try {
+      const avail = await apiGet<AvailabilityCheckResponse>(
+        `/availability?checkIn=${checkIn}&checkOut=${checkOut}&adults=${adults}&children=${children}`,
+      );
+      availableUnitIdsSet = new Set(avail.availableUnitIds.map(String));
+    } catch {
+      availableUnitIdsSet = new Set();
+    }
+  }
+
+  // 5. Sort
+  units.sort((a, b) => {
+    switch (sortBy) {
+      case 'price_asc':
+        return a.unit.pricePerNight - b.unit.pricePerNight;
+      case 'price_desc':
+        return b.unit.pricePerNight - a.unit.pricePerNight;
+      case 'name_asc':
+        return a.unit.name.localeCompare(b.unit.name);
+      default:
+        return 0;
+    }
+  });
+
+  // 6. Map to result
+  return units.map(({ unit, accommodation }) => ({
+    unit,
+    accommodation,
+    isAvailable: availableUnitIdsSet === null ? true : availableUnitIdsSet.has(String(unit.id)),
+  }));
 }

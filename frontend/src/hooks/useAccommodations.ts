@@ -6,20 +6,24 @@ import { useQuery } from '@tanstack/react-query';
 import {
   type AccommodationSearchParams,
   type AccommodationSearchResult,
+  type UnitSearchResult,
   searchAccommodations,
+  searchUnits,
   getAccommodationById,
   getAccommodationBookedRanges,
   getAccommodations,
 } from '@/services/accommodationService';
 import type { UnitBookedRanges } from '@/utils/availability';
 
-export type { AccommodationSearchResult };
+export type { AccommodationSearchResult, UnitSearchResult };
 
 export const accommodationKeys = {
   all: ['accommodations'] as const,
   featured: ['accommodations', 'featured'] as const,
   search: (params: AccommodationSearchParams) =>
     ['accommodations', 'search', params] as const,
+  units: (params: AccommodationSearchParams) =>
+    ['accommodations', 'units', params] as const,
   detail: (id: string | undefined) =>
     ['accommodations', 'detail', id] as const,
   bookedRanges: (id: string | undefined) =>
@@ -30,6 +34,15 @@ export function useAccommodations(params: AccommodationSearchParams = {}) {
   return useQuery({
     queryKey: accommodationKeys.search(params),
     queryFn: () => searchAccommodations(params),
+    staleTime: 1000 * 60 * 2,
+    placeholderData: (prev) => prev,
+  });
+}
+
+export function useUnits(params: AccommodationSearchParams = {}) {
+  return useQuery({
+    queryKey: accommodationKeys.units(params),
+    queryFn: () => searchUnits(params),
     staleTime: 1000 * 60 * 2,
     placeholderData: (prev) => prev,
   });

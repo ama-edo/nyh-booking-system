@@ -13,12 +13,12 @@
 
 import { useState, useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { useAccommodations } from '@/hooks/useAccommodations';
+import { useUnits } from '@/hooks/useAccommodations';
 import {
   AccommodationFilters,
   type FilterState,
 } from '@/components/accommodations/AccommodationFilters';
-import { AccommodationCard } from '@/components/accommodations/AccommodationCard';
+import { UnitCard } from '@/components/accommodations/UnitCard';
 import { AccommodationSkeletonGrid } from '@/components/accommodations/AccommodationSkeleton';
 import { SearchWidget } from '@/components/shared/SearchWidget';
 import { EmptyState } from '@/components/ui/EmptyState';
@@ -67,7 +67,17 @@ export function AccommodationsPage() {
     [checkIn, checkOut, adults, children, filters],
   );
 
-  const { data: results, isLoading, isError, error, refetch } = useAccommodations(searchPayload);
+  const { data: results, isLoading, isError, error, refetch } = useUnits(searchPayload);
+
+  // Params forwarded to the room detail page (stay context only)
+  const detailSearchParams = useMemo(() => {
+    const next = new URLSearchParams();
+    for (const key of ['checkIn', 'checkOut', 'adults', 'children']) {
+      const val = searchParams.get(key);
+      if (val) next.set(key, val);
+    }
+    return next.toString();
+  }, [searchParams]);
 
   // ---- 3. Helper to update URL params ----
   function updateParams(newParams: Record<string, string | undefined>) {
@@ -135,8 +145,8 @@ export function AccommodationsPage() {
 
   // Page title dynamic text
   const dynamicTitle = filters.type
-    ? `${ACCOMMODATION_TYPE_LABELS[filters.type]}s in Bali`
-    : 'All Accommodations in Bali';
+    ? `${ACCOMMODATION_TYPE_LABELS[filters.type]} Rooms in Bali`
+    : 'All Rooms in Bali';
 
   return (
     <div className="bg-warm-50/50 min-h-screen pb-20">
@@ -314,8 +324,8 @@ export function AccommodationsPage() {
             <div className="flex items-center justify-between pb-4 mb-6 border-b divide-warm-200">
               <span className="text-sm font-medium text-brand-950">
                 {isLoading
-                  ? 'Searching accommodations…'
-                  : `${results?.length ?? 0} accommodation${(results?.length ?? 0) !== 1 ? 's' : ''} found`}
+                  ? 'Searching rooms…'
+                  : `${results?.length ?? 0} room${(results?.length ?? 0) !== 1 ? 's' : ''} found`}
               </span>
 
               {/* Quick sort for larger screens */}
@@ -365,8 +375,8 @@ export function AccommodationsPage() {
             {!isLoading && !isError && results && results.length === 0 && (
               <div className="bg-white rounded-2xl border divide-warm-200 p-6">
                 <EmptyState
-                  title="No accommodations match your criteria"
-                  description="Try adjusting your dates, increasing your price range, or clearing filters to see available properties."
+                  title="No rooms match your criteria"
+                  description="Try adjusting your dates, increasing your price range, or clearing filters to see available rooms."
                   action={{
                     label: 'Reset all filters',
                     onClick: handleResetFilters,
@@ -378,13 +388,13 @@ export function AccommodationsPage() {
             {/* Results Grid */}
             {!isLoading && !isError && results && results.length > 0 && (
               <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
-                {results.map(({ accommodation, isAvailable, availableUnitCount }) => (
-                  <AccommodationCard
-                    key={accommodation.id}
+                {results.map(({ unit, accommodation, isAvailable }) => (
+                  <UnitCard
+                    key={unit.id}
+                    unit={unit}
                     accommodation={accommodation}
-                    isAvailable={isAvailable}
-                    availableUnitCount={availableUnitCount}
-                    searchParams={searchParams.toString()}
+                    isAvailable={hasDateFilter ? isAvailable : undefined}
+                    searchParams={detailSearchParams}
                   />
                 ))}
               </div>
