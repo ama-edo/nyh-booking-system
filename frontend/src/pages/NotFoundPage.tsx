@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { Icon } from '@iconify/react';
 
 /**
  * NotFoundPage — 404
@@ -43,6 +44,26 @@ export function NotFoundPage() {
           Browse Accommodations
         </Link>
       </div>
+    </div>
+  );
+}
+
+export function ErrorLoad() {
+  return (
+    <div className="flex flex-col items-center justify-center min-h-[70vh] text-center px-6">
+      <div
+        className="text-[120px] font-bold leading-none mb-4 select-none"
+        aria-hidden="true"
+      >
+        <Icon icon="fluent:cloud-error-16-regular" />
+      </div>
+
+      <h1 className="text-2xl font-bold text-brand-950 mb-3">
+        Failed to load
+      </h1>
+      <p className="text-warm-600 max-w-sm mb-8">
+        Sorry, something's wrong.
+      </p>
     </div>
   );
 }

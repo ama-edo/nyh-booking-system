@@ -15,6 +15,7 @@ import { SearchWidget } from '@/components/shared/SearchWidget';
 import { ACCOMMODATION_TYPE_LABELS } from '@/types/accommodation';
 import type { AccommodationType } from '@/types/accommodation';
 import { useFeaturedAccommodations } from '@/hooks/useAccommodations';
+import { ErrorLoad } from '../NotFoundPage';
 
 // ---- Section: Hero ----
 function HeroSection() {
@@ -190,7 +191,7 @@ function CategorySection() {
   // }
 
   if (isError) {
-    return <div>Gagal memuat kategori akomodasi.</div>;
+    return <div><ErrorLoad /></div>;
   }
 
   return (
