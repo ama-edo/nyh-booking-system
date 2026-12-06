@@ -51,7 +51,7 @@ export function UnitCard({ unit, accommodation, isAvailable, searchParams }: Uni
           src={displayImage}
           alt={unit.name}
           className={[
-            'w-full h-full object-cover transition-transform duration-500',
+            'w-full h-full! object-cover transition-transform duration-500',
             unavailable ? 'grayscale-30%' : 'group-hover:scale-105',
           ].join(' ')}
           loading="lazy"

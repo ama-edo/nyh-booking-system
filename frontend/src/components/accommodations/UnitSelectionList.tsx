@@ -68,13 +68,13 @@ export function UnitSelectionList({
                   type="button"
                   disabled={!canSelect}
                   onClick={() => onSelectUnit(unit.id)}
-                  className="shrink-0 w-full md:w-48 aspect-4/3 rounded-xl overflow-hidden bg-warm-100 cursor-pointer disabled:cursor-default"
+                  className="shrink-0 w-full md:w-48 aspect-4/3 rounded-xl overflow-hidden bg-warm-100 cursor-pointer"
                   aria-label={`View ${unit.name}`}
                 >
                   <img
                     src={thumbnail}
                     alt={unit.name}
-                    className="w-full h-full object-cover"
+                    className="w-full h-full! object-cover"
                     loading="lazy"
                   />
                 </button>
