@@ -82,15 +82,15 @@ export function BookingSidebar({
 
   return (
     <div className="bg-white rounded-3xl p-6 border border-warm-200 shadow-lg sticky top-24">
-      <div className="flex items-baseline justify-between mb-5 pb-5 border-b border-warm-100">
+      <div className="flex justify-between mb-5 pb-5 border-b border-warm-100">
         <div>
-          <span className="text-2xl md:text-3xl font-bold text-brand-950">
+          <span className="text-2xl md:text-2xl font-bold text-brand-950">
             {formatIDR(activeRate)}
           </span>
           <span className="text-sm text-warm-600 font-medium"> / night</span>
         </div>
         {selectedUnit && (
-          <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-brand-50 text-brand-700">
+          <span className="text-xs font-semibold px-2.5 py-1 text-brand-700">
             {selectedUnit.name}
           </span>
         )}
